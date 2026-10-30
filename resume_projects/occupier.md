@@ -101,8 +101,8 @@ Luego de que DM se abandonara, se decidió que era importante poner nuestros esf
 Osea que no cumplen las expectativas de nuestros usuarios.
 Esta vez no queríamos apurarnos y resolver un problema incorrecto así que se dedicará tiempo a reunirse con clientes para recolectar
 informacion acerca de que es lo que deberia hacer el sistema de critical dates y que hoy no hace.
-Mientras tanto yo propuse que los desarrolladores comencemos investigando los tipos de datos que vamos a tener que representar.
-Para ello me ofrecí a estudiar la fuente de los datos (las clauses de los contratos) caso a caso para identificar que cosas nuestro modelo actual no cubre.
+~~Mientras tanto yo propuse que los desarrolladores comencemos investigando los tipos de datos que vamos a tener que representar.
+Para ello me ofrecí a estudiar la fuente de los datos (las clauses de los contratos) caso a caso para identificar que cosas nuestro modelo actual no cubre.~~
 
 Una parte jodida es que los contratos no especifican fechas concretas, sino que declaran reglas para calcular fechas por ejemplo:
 para poder renovar el lease enviar notificacion desde 180 dias antes de lease-expiration hasta 30 días antes de lease-expiration
@@ -113,6 +113,14 @@ Una de mis primeros aportes fueron alinear el proceso de desarrollo con el objet
 Asi que hice mucho incapie en la importancia de tomar medidas y definir targets para cada mejora que proponiamos, lo que permitio poder reflejar con numeros reales el impacto de nuestro trabajo.
 Logramos reducir los eventos y alertas duplicadas en x% tambien la cantidad de correos que recibian nuestros usuarios de 800 correos peor caso a un correo diario.
 
+### Epic Fewer/Better Critical Dates Notifications
+Para que los desarrolladores no estemos idle mientras esperamos por respuestas de los usuarios, decidimos checkear discovery-app (una app interna que recolecta requerimientos a partir de las reuniones de customer success)
+Ahi vimos muchas quejas de que los usuarios estaban recibiendo muchos emails.
+Estudiamos las causas y encontramos repeticiones de datos y nos dimos cuenta de que mandar una alerta por cada evento es un bombardeo entonces decidimos hacer un digest de estos eventos.
+Creamos una epic con stories para eliminar datos duplicados, prevenir que estos se introduzcan en el futuro y crear un digest diario de alertas.
+Hicimos el release interno, corregimos un bug de envios de muchos digests
+Habilitamos en producción para todos los usuarios y en los primeros 2 días bajamos la cantidad de correos enviados
+desde 37k a 3.5k 90% menos emails enviados
 
 
 ## Connect Lease-Admin & Deal-Management
