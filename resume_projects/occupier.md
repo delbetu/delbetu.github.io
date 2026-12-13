@@ -97,21 +97,35 @@ Postgres, Redis, Heroku
 
 ## Mejora de Critical Dates
 
-Luego de que DM se abandonara, se decidió que era importante poner nuestros esfuerzos en las partes CORE del sistema que no funcionan bien.
-Osea que no cumplen las expectativas de nuestros usuarios.
-Esta vez no queríamos apurarnos y resolver un problema incorrecto así que se dedicará tiempo a reunirse con clientes para recolectar
-informacion acerca de que es lo que deberia hacer el sistema de critical dates y que hoy no hace.
-~~Mientras tanto yo propuse que los desarrolladores comencemos investigando los tipos de datos que vamos a tener que representar.
-Para ello me ofrecí a estudiar la fuente de los datos (las clauses de los contratos) caso a caso para identificar que cosas nuestro modelo actual no cubre.~~
+
+### Problem
+Todo los procesos importantes de los lease admins comienzan por un evento relacionado a una fecha critica que requiere acciones de nuestros usuarios 
+
+Erik uno de los líderes técnicos estuvo estudiando datos de adopción y usabilidad y notó que esta parte era core pero muy poco usada
+
+Una de las razones era la calidad de los datos existentes no era muy buena así que se decidió remodelar las tablas y funcionalidades para soportar muchos más casos reales
+teníamos pocas y malos eventos, y no teníamos aquellos importantes para nuestros clientes y ellos no los cargaban a mano.
+
+A su misma vez abstractor una app que se encarga de la creación de datos a partir de la información que proporciona el PDF del contrato si poseía información importante sobre estos eventos 
+
+### Solucion 
+
+así que lo que decidimos fue implementar una API para que abstractor nos mandara la información, adaptar nuestras tablas y el comportamiento de todos los lugares afectados en la app y proponer workflows más amigables para el usuario haciendo que les sea menos difícil utilizar esta feature 
 
 Una parte jodida es que los contratos no especifican fechas concretas, sino que declaran reglas para calcular fechas por ejemplo:
 para poder renovar el lease enviar notificacion desde 180 dias antes de lease-expiration hasta 30 días antes de lease-expiration
+nuestro enfoque para resolverlo fue definir una nueva abstracción de datos llamada Anchor Dates para soportar guardar reglas de cálculo de fechas de este estilo:
+calculated_date = referenced_date +|- offset
+offset can be 120 day before 
+or 6 months after 
+we also stored the resulting date so other queries can use it right away 
 
-continuara.....
+### result 
+a comienzos de 2027 se lo presentaremos a varios clientes para obtener feedback y ver si realmente satisface sus necesidades o si tenemos que ajustar cosas 
 
-Una de mis primeros aportes fueron alinear el proceso de desarrollo con el objetivo de la empresa de trabajar por objetivos
-Asi que hice mucho incapie en la importancia de tomar medidas y definir targets para cada mejora que proponiamos, lo que permitio poder reflejar con numeros reales el impacto de nuestro trabajo.
-Logramos reducir los eventos y alertas duplicadas en x% tambien la cantidad de correos que recibian nuestros usuarios de 800 correos peor caso a un correo diario.
+
+
+
 
 ### Epic Fewer/Better Critical Dates Notifications
 Para que los desarrolladores no estemos idle mientras esperamos por respuestas de los usuarios, decidimos checkear discovery-app (una app interna que recolecta requerimientos a partir de las reuniones de customer success)
